@@ -1,0 +1,37 @@
+# Surcharge de développement, chargée automatiquement par `docker compose`.
+
+services:
+  php:
+    build:
+      target: php_dev
+    volumes:
+      - ./backend:/app
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      # Xdebug : off | debug | coverage | develop,debug ... (démarrage par trigger, cf. docker/php/conf.d/20-app.dev.ini)
+      XDEBUG_MODE: ${XDEBUG_MODE:-debug}
+      # Doit correspondre au nom du serveur déclaré dans PhpStorm (Settings > PHP > Servers)
+      PHP_IDE_CONFIG: serverName=webhook-delivery
+    extra_hosts:
+      # Permet à Xdebug de joindre PhpStorm sur Linux (natif sur Docker Desktop)
+      - host.docker.internal:host-gateway
+
+  worker:
+    build:
+      target: php_dev
+    volumes:
+      - ./backend:/app
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      XDEBUG_MODE: ${WORKER_XDEBUG_MODE:-off}
+      PHP_IDE_CONFIG: serverName=webhook-delivery
+    extra_hosts:
+      - host.docker.internal:host-gateway
+
+  database:
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+
+  redis:
+    ports:
+      - "${REDIS_PORT:-6379}:6379"

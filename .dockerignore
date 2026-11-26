@@ -1,0 +1,15 @@
+**/.git
+**/.idea
+**/.DS_Store
+**/*.log
+.dockerignore
+.gitignore
+compose*.yaml
+Dockerfile
+README.md
+LICENSE
+backend/vendor
+backend/var
+backend/.env.local
+backend/.env.*.local
+backend/.env.local.php
